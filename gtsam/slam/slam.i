@@ -359,8 +359,8 @@ template <POINT, TRANSFORM>
 virtual class ReferenceFrameFactor : gtsam::NoiseModelFactor {
   ReferenceFrameFactor(size_t globalKey, size_t transKey, size_t localKey,
                        const gtsam::noiseModel::Base* model);
-  Vector evaluateError(const POINT& global, const TRANSFORM& trans,
-                       const POINT& local) const;
+  gtsam::Vector evaluateError(const POINT& global, const TRANSFORM& trans,
+                              const POINT& local) const;
   void print(string s = "",
              const gtsam::KeyFormatter& keyFormatter = gtsam::DefaultKeyFormatter) const;
   // enabling serialization functionality
@@ -446,9 +446,9 @@ virtual class InverseDepthBearingFactor : gtsam::NoiseModelFactor {
                             const gtsam::Pose3& anchorSensor, const gtsam::Pose3& observerSensor);
   void print(string s = "", const gtsam::KeyFormatter& keyFormatter =
                                 gtsam::DefaultKeyFormatter) const;
-  bool equals(const gtsam::InverseDepthBearingFactor& expected, double tol) const;
+  bool equals(const gtsam::NonlinearFactor& expected, double tol) const;
   gtsam::Vector evaluateError(const gtsam::Pose3& anchor, const gtsam::Pose3& observer,
-                              double inverseDepth) const;
+                              const double& inverseDepth) const;
   static gtsam::Point3 Landmark(const gtsam::Pose3& anchor, const gtsam::Unit3& anchorBearing,
                                 double inverseDepth);
   gtsam::Point3 landmark(const gtsam::Pose3& anchor, double inverseDepth) const;
@@ -467,9 +467,10 @@ virtual class DirectionFactor : gtsam::NoiseModelFactor {
                   const gtsam::Vector& weights, const gtsam::noiseModel::Base* model);
   void print(string s = "", const gtsam::KeyFormatter& keyFormatter =
                                 gtsam::DefaultKeyFormatter) const;
-  bool equals(const gtsam::DirectionFactor& expected, double tol) const;
-  gtsam::Vector evaluateError(const gtsam::Pose3& pose, double direction) const;
-  double meanDirection(const gtsam::Rot3& R) const;
+  bool equals(const gtsam::NonlinearFactor& expected, double tol) const;
+  gtsam::Vector evaluateError(const gtsam::Pose3& pose, const double& direction) const;
+  double meanDirection(const gtsam::Rot3& R,
+                       gtsam::OptionalJacobian<1, 3> H = nullptr) const;
   static double wrap90(double a);
   const gtsam::Matrix& normals() const;
   const gtsam::Vector& weights() const;

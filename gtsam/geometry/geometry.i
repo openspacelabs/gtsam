@@ -1273,7 +1273,10 @@ class Similarity2 {
   Similarity2(const gtsam::Matrix2& R, const gtsam::Vector2& t, double s);
   Similarity2(const gtsam::Matrix3& T);
 
-  gtsam::Point2 transformFrom(const gtsam::Point2& p) const;
+  gtsam::Point2 transformFrom(
+      const gtsam::Point2& p,
+      gtsam::OptionalJacobian<2, 4> Hpose = nullptr,
+      gtsam::OptionalJacobian<2, 2> Hpoint = nullptr) const;
   gtsam::Pose2 transformFrom(const gtsam::Pose2& T) const;
   gtsam::Matrix transformFrom(const gtsam::Matrix& points) const;
 
