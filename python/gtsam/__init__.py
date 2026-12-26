@@ -43,6 +43,11 @@ KeypointsVector = list
 # slam
 BetweenFactorPose3s = list
 BetweenFactorPose2s = list
+# names used before 4.3.0
+Rot3AttitudeFactor = AttitudeFactorRot3
+Pose3AttitudeFactor = AttitudeFactorPose3
+GncLMParams.setMuStep = GncLMParams.setLambdaStep
+GncGaussNewtonParams.setMuStep = GncGaussNewtonParams.setLambdaStep
 
 
 class FixedLagSmootherKeyTimestampMap(dict):
